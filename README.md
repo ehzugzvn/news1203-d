@@ -1,5 +1,9 @@
 # THE DAY IN FULL — Thursday 3 December 2026
 
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/ehzugzvn/news1203-d/rank.svg)](https://make.fun/bounty/news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/ehzugzvn/news1203-d/reward.svg)](https://make.fun/bounty/news-image-20261203)
+
 Entry for make.fun `news-image-20261203`: one 1024×1024 image summing up the
 world news of Thursday 3 December 2026.
 
