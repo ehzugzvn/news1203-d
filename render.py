@@ -102,14 +102,14 @@ def scene_senate(x,y,w,h):
         d.line([cx+i*7,cy+13,cx+i*7,cy+19],fill=NAVY,width=2)
     d.text((cx,cy),"AI",font=F(SANS_B,13),fill=(255,255,255),anchor="mm")
     d.text((x+30,y+h-10),"SENATE BANKING",font=F(SANS_B,9),fill=(255,255,255),anchor="lm")
-    stat_label(x+w-122,y+h-26,"LIVE 15:00 UTC")
+    stat_label(x+w-122,y+h-26,"3-HR GRILLING")
 
 def icon(kind,x,y,w,h):
     # small literal pictogram band for tier-2 cards
     bg={"train":(210,226,238),"doc":(238,230,205),"thermo":(250,224,190),
         "mount":(205,226,210),"parl":(226,232,244),"tents":(206,222,232),
         "court":(232,224,238),"craft":(22,28,52),"seats":(230,238,220),
-        "stars":(18,24,48)}[kind]
+        "stars":(18,24,48),"btc":(28,24,40)}[kind]
     d.rectangle([x,y,x+w,y+h],fill=bg)
     cx,cy=x+w//2,y+h//2
     if kind=="train":
@@ -173,6 +173,11 @@ def icon(kind,x,y,w,h):
             d.ellipse([sx,sy,sx+2,sy+2],fill=(255,246,200))
         d.arc([cx-46,y+2,cx+46,y+h+18],200,340,fill=(190,205,255),width=4)
         d.text((cx,cy+2),"2bn stars",font=F(SANS_B,12),fill=(255,255,255),anchor="mm")
+    elif kind=="btc":
+        pts=[(x+14,y+7),(x+52,y+9),(x+86,y+6),(x+118,y+16),(x+w-16,y+h-5)]
+        d.line(pts,fill=(255,90,80),width=3)
+        for px,py in pts: d.ellipse([px-3,py-3,px+3,py+3],fill=(255,200,80))
+        d.text((x+34,cy+4),"₿ −14%",font=F(SANS_B,12),fill=(255,255,255),anchor="mm")
 
 # ---------- masthead ----------
 d.rectangle([0,0,1024,112],fill=NAVY)
@@ -181,14 +186,14 @@ d.text((512,7),"THE DAY IN FULL  ·  33 STORIES  ·  13 DRAWN + 20 BRIEFS  ·  S
        font=F(SANS_B,13),fill=(255,214,140),anchor="ma")
 date_s="Thursday 3 December 2026"
 d.text((512,24),date_s,font=fit_font(date_s,SERIF_B,62,980),fill=(255,255,255),anchor="ma")
-d.text((512,90),"Kyiv struck again · Riyadh tower hit · Huang live in the Senate · Kim's visit ends · warmest November on record",
+d.text((512,90),"Kyiv struck again · Bitcoin crashes 14% · Huang admits chip smuggling · Clipper swings by Earth",
        font=F(SERIF,15),fill=(220,228,242),anchor="ma")
 
 # ---------- UTC timeline ----------
 d.rectangle([8,120,1016,148],fill=PAPER,outline=GREY)
 d.text((14,134),"UTC",font=F(SANS_B,11),fill=RED,anchor="lm")
-tl=[("22:59 Wed","Riyadh debris"),("Thu morning","Kyiv mall"),("07:13","Brent $94.71"),
-    ("Daytime","Kim visit ends"),("15:00","Huang live"),("20:14","Clipper due")]
+tl=[("22:59 Wed","Riyadh debris"),("Thu morning","Kyiv mall"),("Thu","Bitcoin −14%"),
+    ("15:00","Huang grilled"),("20:14","Clipper flyby"),("Thu close","BTC $52.8k")]
 tx=52
 for t,s in tl:
     d.ellipse([tx,130,tx+8,138],fill=RED)
@@ -199,8 +204,8 @@ for t,s in tl:
 
 # ---------- day in numbers ----------
 nums=[("5","killed Kyiv Thu"),("24–25","Wed Ukraine toll"),("4","injured Riyadh"),
-      ("$94.71","Brent 07:13 GMT"),("2.05°C","Nov anomaly"),("3,915","Nepal declared dead"),
-      ("177–65","India upper house"),("20,000","Gaza tents flooded")]
+      ("−14%","Bitcoin Thu intraday"),("2.05°C","Nov anomaly"),("3,915","Nepal declared dead"),
+      ("$50.7k","Bitcoin intraday low"),("20,000","Gaza tents flooded")]
 d.rectangle([8,150,1016,192],fill=(255,248,228),outline=GOLD,width=2)
 for i,(n,s) in enumerate(nums):
     cx=8+i*126+63
@@ -217,9 +222,9 @@ leads=[
  (2,"SAUDI ARABIA · GULF","Debris tears into Riyadh tower; Brent slips",scene_tower,
   "Houthi missile debris hit Taawanyah Tower, Al-Olaya, injuring 4. Iran claimed a Hormuz tanker mine hit — unverified. Brent eased to $94.71.",
   "CONFIRMED","AFP · Reuters · AP"),
- (3,"UNITED STATES · AI CHIPS","Huang live: 'did not see clearly' on geopolitics",scene_senate,
-  "Nvidia chief Jensen Huang faced the Senate Banking Committee from 15:00 UTC over AI chip exports to China. Opening statements only; no verdict yet.",
-  "CONFIRMED","USA Today · Reuters"),
+ (3,"UNITED STATES · AI CHIPS","Huang admits Nvidia chips smuggled to China",scene_senate,
+  "'Regretfully, I do believe computers are being smuggled with our chips in it,' Huang told senators in a 3-hour bipartisan grilling; Lutnick subpoena vote followed.",
+  "CONFIRMED","Reuters · WSJ"),
 ]
 for i,(n,kick,head,scene,body,tag,src) in enumerate(leads):
     x=8+i*340; y=198; w=328; h=182
@@ -242,9 +247,9 @@ tier=[
  (8,"parl","INDIA","Upper house passes seat package 177–65","33% women's reservation linked to delimitation; Lok Sabha ceiling to 850. Not yet law.","CONFIRMED","Hindu BusinessLine"),
  (9,"tents","GAZA","Storm floods 20,000+ tents; boy, 5, drowns","67 displacement sites damaged, 4,902 families affected in winter storm.","REPORTED","Al Jazeera · BBC"),
  (10,"court","SOUTH KOREA","Ex-first lady: +5 years upheld, 9 in all","Supreme Court upheld Kim Keon Hee gifts-for-favours term early Thu UTC.","CONFIRMED","Reuters"),
- (11,"craft","SPACE · TONIGHT","Europa Clipper flyby due 20:14 UTC","~3,200 km Earth gravity assist west of Africa, en route to Jupiter. Not yet happened.","FORECAST","NASA"),
+ (11,"craft","SPACE · NASA","Europa Clipper swings by Earth, on to Jupiter","Gravity assist done 20:14 UTC at 3,228 km west of Africa; healthy, arrival April 2030.","OFFICIAL","NASA"),
  (12,"seats","ISRAEL","Eisenkot back on track, 48 v 46","Bennett's six partners broke ranks to negotiate; deadline to form government 6 Dec.","CONFIRMED","Reuters"),
- (13,"stars","SPACE · ESA","Gaia maps nearly 2 billion stars","Data Release 4: 1.5 trillion observations, 23 dormant black holes found.","OFFICIAL","ESA · Reuters"),
+ (13,"btc","CRYPTO · MARKETS","Bitcoin crashes 14% to ~$51k low","Quantum-encryption warning spooks crypto; market sheds ~$200bn, below $2tn. Lowest since 2024.","CONFIRMED","Reuters · CoinGecko"),
 ]
 for i,(n,kind,kick,head,body,tag,src) in enumerate(tier):
     col=i%5; row=i//5
@@ -283,7 +288,7 @@ for n,(px,py) in pins.items():
     if n in labels:
         s,dx,dy,anch=labels[n]
         d.text((8+px+dx,my+24+py+dy),s,font=F(SANS_B,8),fill=NAVY,anchor=anch)
-d.text((16,my+258),"6 climate (Geneva) · 11 tonight W. of Africa · 13 Gaia: global",font=F(SANS,8),fill=NAVY)
+d.text((16,my+258),"6 climate (Geneva) · 11 Clipper W. of Africa · 13 Bitcoin: global",font=F(SANS,8),fill=NAVY)
 d.text((16,my+270),"5 Epstein + 3 Huang: Washington · 9 Gaza · 12 Jerusalem",font=F(SANS,8),fill=NAVY)
 
 briefs=[
@@ -298,15 +303,15 @@ briefs=[
  "FRANCE — Poverty 5.6m, 8.8%, 20-year high (Observatory)",
  "USA — Ford recalls 704,152 over CO leak risk (Ford)",
  "USA — SoCal deluge: 10in rain, at least 3 dead (AP)",
- "GLOBAL — Spotify: Bad Bunny No.1, 19.5bn streams (Spotify)",
- "CHILE — 14 French runners freed, ~$50k over geoglyph (AP)",
+ "USA — Jobless claims 181,000, lowest since 1969 (Labor Dept)",
+ "EU — Ministers agree 8-step plan to curb Russian visas (EU Council)",
  "UK — Harry + Meghan denied extra police cover (BBC)",
- "ENGLAND — Late Premier League drama; Arsenal top (TSN)",
+ "DR CONGO — Rebels force 1,725 to flee into Burundi (IRC)",
  "ARABIAN SEA — EU boards stateless tanker Soufia 1 (Atalanta)",
  "UGANDA — Singer Jose Chameleone dies aged 47 (Reuters)",
- "DENMARK — To sign French nuclear deterrence plan (Reuters)",
- "URUGUAY — EU–Mercosur council meets, no outcome yet (Reuters)",
- "BOTSWANA — 41 elephants dead; water pump failure probed (govt)",
+ "AUSTRALIA — M5.3 quake off Mackay, no tsunami threat (Geo. Aust.)",
+ "BRAZIL — Sweeping security amendment enacted (Wash. Post)",
+ "SPACE — Gaia maps nearly 2bn stars, 23 dormant black holes (ESA)",
 ]
 d.rectangle([356,my,1016,my+284],fill=PAPER,outline=(190,180,160))
 d.text((366,my+6),"BRIEFS 14–33 — date-labelled, source named",font=F(SANS_B,11),fill=RED)
